@@ -53,6 +53,9 @@ In [<a href="#paper-3">3</a>], we introduce the exchange graphs of (finite) hear
 
 ## Publications
 ### Preprints
+<a id="preprint-43"></a>45. Non-asphericity of strata of Abelian differentials: fundamental groups and Smith theory, _with Dawei Chen, Jingyin Huang and Fei Yu_, <br>
+[arxiv:2612.02401](https://arxiv.org/abs/2612.02401)
+
 <a id="preprint-44"></a>44. Topological model for derived category associated to sphere with four binaries, _with Jianmin Chen, Li Fan and Yiting Zheng_, <br>
 [arxiv:2608.00163](https://arxiv.org/abs/2608.00163)
 
@@ -178,8 +181,8 @@ In [<a href="#paper-3">3</a>], we introduce the exchange graphs of (finite) hear
 **Trans. Amer. Math. Soc.**, to appear.
 ([arXiv:2405.00093](https://arxiv.org/abs/2405.00093))
 
-<a id="paper-33"></a>33. Contractibility and total semi-stability conditions of Euclidean quivers, _with Xiaoting Zhang_, <br> 
-**Math. Proc. Camb. Phil. Soc.**, to appear.
+<a id="paper-33"></a>33. [Contractibility and total semi-stability conditions of Euclidean quivers](https://doi.org/10.1017/S0305004126102229), _with Xiaoting Zhang_, <br> 
+**Math. Proc. Camb. Phil. Soc.**, online first.
 ([arxiv:2501.16903](https://arxiv.org/abs/arXiv:2501.16903))
 
 ### Proceedings
