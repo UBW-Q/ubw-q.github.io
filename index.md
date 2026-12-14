@@ -53,7 +53,7 @@ In [<a href="#paper-3">3</a>], we introduce the exchange graphs of (finite) hear
 
 ## Publications
 ### Preprints
-<a id="preprint-47"></a>47. Balancing flows on total stability conditions for Dynkin quivers, _with Yu-Wei Fan, Zhe Han, Dongjian Wu and Xiaoting Zhang, Zhanwei Zhang_, <br>
+<a id="preprint-47"></a>47. Balancing flows on total stability conditions for Dynkin quivers, _with Yu-Wei Fan, Zhe Han, Dongjian Wu, Xiaoting Zhang and Zhanwei Zhang_, <br>
 [arxiv:2612.18099 ](https://arxiv.org/abs/2612.18099 )
 
 <a id="preprint-46"></a>46. Non-asphericity of strata of Abelian differentials: fundamental groups and Smith theory, _with Dawei Chen, Jingyin Huang and Fei Yu_, <br>
