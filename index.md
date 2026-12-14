@@ -60,7 +60,7 @@ In [<a href="#paper-3">3</a>], we introduce the exchange graphs of (finite) hear
 [arxiv:2612.02401](https://arxiv.org/abs/2612.02401)
 
 <a id="preprint-45"></a>45. X-evolution flows/foliations for cluster algebras: partial Bongartz (co-)completions and acyclicity, _with Liheng Thang_, <br>
-[arxiv:2612.2611.09155](https://arxiv.org/abs/2612.2611.09155)
+[arxiv:2612.2611.09155](https://arxiv.org/abs/2611.09155)
 
 <a id="preprint-44"></a>44. Topological model for derived category associated to sphere with four binaries, _with Jianmin Chen, Li Fan and Yiting Zheng_, <br>
 [arxiv:2608.00163](https://arxiv.org/abs/2608.00163)
