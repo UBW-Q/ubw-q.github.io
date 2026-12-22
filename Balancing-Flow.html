@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<style>html.dark,html.dark body{background-color:#000;color-scheme:dark}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f7fb">
+<meta name="theme-color" content="#000000">
 <meta name="description" data-zh-content="点击或拖动顶点，实时构造凸包，观察 Fan 等人的平衡流如何保持顶点重心并收敛到正多边形。" content="Draw a convex hull and watch the balancing flow of Fan et al. turn it into a regular polygon while preserving its vertex centroid.">
 <title data-zh="多边形平衡流 · 交互演示">Polygon Balancing Flow · Interactive Demo</title>
+<style id="roman-g-font">
+/* Single upright G from Computer Modern Roman 10, matching LaTeX \mathrm{G}. */
+@font-face{font-family:FlowRomanG;font-style:normal;font-weight:400;src:url(data:font/woff;base64,d09GRk9UVE8AAANYAAkAAAAABDQAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABDRkYgAAACbAAAAOQAAADuvvokRU9TLzIAAAFAAAAAMQAAAGBHzkZoY21hcAAAAjQAAAApAAAANAAMAJpoZWFkAAAA4AAAADYAAAA2MM2lf2hoZWEAAAEYAAAAHgAAACQGYwKmaG10eAAAA1AAAAAIAAAACAUEADhtYXhwAAABOAAAAAYAAAAGAAJQAG5hbWUAAAF0AAAAvwAAAYZc+UADcG9zdAAAAmAAAAAMAAAAIAADAAAAAQAAAAEAAKbMkoFfDzz1AAMD6AAAAADnT7D6AAAAAOdPsPoAOP/qAt8CwQAAAAMAAgAAAAAAAHicY2BkYGD2+p8EJAUYLBgMme4zAEVQABMATkwDEAAAAABQAAACAAB4nGNgZmpinMDAykAMYETm2AMBkHJncGf2+p/EwMDsxTAPrnA902ogpcDAAADkdwa/AAAAeJx1jL0KgmAUhh/NiigaKqKtb2hoUZT2xlzDwd1BKjAFo7yLxi6lq+iiOtaBfsBv+Z737wADbljUzxJG2aYr6s0tobGyw4S5cps+K+UOI9bStJyeODO2yjZD9sot8S/KDkuuym2m3JU7LHhssqIyUXFMchNG6e6cJWVtvZzQDb5jo3mclqdDkZvA87+qGrIho6DCEMl/JCEXDkWl7DhLmvBpfTohLkHj2vztY1ElJw7SqhsBHn7D1Z/lE0h5P2IAeJxjYGBgYmBgYAZiESDJCKZZGBSANAsQgvju//9DyP+7wHwGAFMVBqMAAAB4nGNgZsALAAB9AAR4nGNkYGFkYGRkFHbLyS8Pys9NzHPXDUpNL81JLAIJS/6QZvohw/xDguVw6c/in6Gsr/m7vzcJvRNkYGJkFFUEaVIA61JwV4BqQxZjAAINkFKWth8dfD+X/Hh6SrR0xubkadJTuifPkv/uxL6pf8IZuVXsXWkhnbnSyWbdfenyOavZn/Y1pMl7s/9m+S3clO/1O2rd933f93+PXHP82zPD3+rz5Wp7uztmSs/u7lsg/72RfU73pIb29u76ZrlIR9bV2aEHNaR/+/02+230O/F34neT38bfg67cXnpsrTwfAOeTYtgB9AAAAxAAOA==) format("woff");unicode-range:U+0047}
+</style>
 <style>
 
 :root {
@@ -29,6 +35,7 @@ svg{display:block}
 .ico{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}
 .ico.down{width:14px;height:14px;stroke-width:2.1}
 i,.math{font-family:Cambria,"Times New Roman",serif;font-style:italic;font-size:1.12em;font-weight:500}
+.mathrm{font-family:FlowRomanG,"Latin Modern Roman","Times New Roman",serif;font-style:normal;font-weight:400;font-size:1.12em}
 .num,.counts dd,.picker-text{font-variant-numeric:tabular-nums}
 .shell{max-width:1540px;width:calc(100% - clamp(40px,5vw,96px));margin-inline:auto}
 header{background:#fff;border-bottom:1px solid var(--line)}
@@ -271,16 +278,17 @@ dialog::backdrop{background:#18274370;backdrop-filter:blur(2px)}
   .options{gap:8px 12px}
   .options label{gap:3px}
 }
-/* 关灯模式：所有交互都留在原位，画布与导出图共用纯黑背景。 */
+/* 关灯模式以纯黑为整页底色，分区与控件状态用线条和文字区分。 */
 #lights{gap:6px}
 #lights .ico{stroke-width:1.9}
-.dark{
+:root.dark{
   color-scheme:dark;--blue:#00ffff;--darkblue:#83ffff;--ink:#e3f1f4;--muted:#98aeb8;
-  --line:#223138;--orange:#ffac50;--soft:#0f252a;--panel:#080f12;--label:#bdcfd6;
-  background:#000;color:var(--ink)
+  --line:#26363b;--orange:#ffac50;--soft:#000;--panel:#000;--label:#bdcfd6;
+  background:var(--panel);color:var(--ink);scrollbar-color:#365357 #000
 }
-.dark body,.dark .board,.dark .hints{background:#000}
-.dark header{background:#060b0d}
+.dark body,.dark header,.dark .head,.dark main,.dark .toolbar,.dark .board,.dark #plane,
+.dark .hints,.dark .player,.dark .info section,.dark #graph,.dark #chart,.dark .reading,
+.dark .empty,.dark .pick option{background:var(--panel)}
 .dark .panel{background:var(--panel);border-color:var(--line);box-shadow:none}
 .dark h1,.dark h2,.dark .reading h3,.dark .row output,.dark .time .num,.dark #percent,.dark .empty strong{color:var(--ink)}
 .dark h2 i,.dark button,.dark .row,.dark .pick,.dark .options label{color:var(--label)}
@@ -288,39 +296,40 @@ dialog::backdrop{background:#18274370;backdrop-filter:blur(2px)}
 .dark .logo path:nth-of-type(2){stroke:var(--blue);fill:var(--blue)}
 .dark .logo circle{fill:var(--orange)}
 .dark .divider{background:#2a3a40}
-.dark .outlined,.dark .pick,.dark .pick select,.dark #fit{color:#cfe2e7;border-color:#2d434a;background:#0b171b;box-shadow:none}
+.dark .outlined,.dark .pick,.dark .pick select,.dark #fit{color:#cfe2e7;border-color:#33494e;background:var(--panel);box-shadow:none}
 .dark .quiet:not(:disabled):hover,.dark .outlined:not(:disabled):hover,.dark .pick:hover,.dark #fit:hover,
-.dark .tools button[aria-pressed="false"]:hover{background:#182c32;color:#efffff}
-.dark #lights{background:#0e262a;border-color:#20535a;color:#91ffff}
-.dark #lights:hover{background:#14383d;color:white}
-.dark .tools{background:#020608;box-shadow:inset 0 0 0 1px #203137}
+.dark .tools button[aria-pressed="false"]:hover{background:var(--panel);color:#efffff;box-shadow:inset 0 0 0 1px #3b656a}
+.dark #lights{background:var(--panel);border-color:#27616a;color:#91ffff}
+.dark #lights:hover{border-color:#6bffff;color:white}
+.dark .tools{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
 .dark .tools button{color:#acc3ca}
-.dark .tools [aria-pressed="true"],.dark .soft{background:#0d2b2e;color:#63ffff;box-shadow:inset 0 0 0 1px #21565b}
-.dark .soft:hover{background:#174048}
-.dark #erase[aria-pressed="true"],.dark #clear:not(:disabled):hover{background:#33191f;color:#ff989d;box-shadow:none}
-.dark .primary{background:#05ebf0;color:#001719;box-shadow:0 0 18px #00faff14}
-.dark .primary:not(:disabled):hover{background:#66ffff;box-shadow:0 0 18px #00ffff2b}
-.dark .primary:disabled{background:#123236;color:#83b5bb;box-shadow:none}
+.dark .tools [aria-pressed="true"],.dark .soft{background:var(--panel);color:#63ffff;box-shadow:inset 0 0 0 1px #28797e}
+.dark .soft:hover{color:#afffff;box-shadow:inset 0 0 0 1px #59d3db}
+.dark #erase[aria-pressed="true"],.dark #clear:not(:disabled):hover{background:var(--panel);color:#ff989d;box-shadow:inset 0 0 0 1px #803139}
+.dark .primary{background:var(--panel);color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.dark .primary:not(:disabled):hover{background:var(--panel);color:#adffff;box-shadow:inset 0 0 0 1.5px #adffff,0 0 14px #00ffff30}
+.dark .primary:disabled{background:var(--panel);color:#6d8f93;box-shadow:inset 0 0 0 1px #263d42}
 .dark #progress::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--blue) var(--pct),#23363e var(--pct))}
 .dark #progress::-moz-range-track{background:linear-gradient(to right,var(--blue) var(--pct),#23363e var(--pct))}
 .dark #progress::-webkit-slider-thumb{border-color:var(--panel);box-shadow:0 0 6px #00ffff64}
 .dark #progress::-moz-range-thumb{border-color:var(--panel);box-shadow:0 0 6px #00ffff64}
-.dark #state,.dark #state[data-mode="play"],.dark #state[data-mode="done"]{background:#083034;color:#65ffff}
-.dark #state[data-mode="wait"],.dark #state[data-mode="pause"]{color:#adc0c8;background:#1c2b31}
-.dark #state[data-mode="error"]{color:#ffb97a;background:#332214}
-.dark .row.centroid,.dark .chart-note,.dark #note{background:#101e23;color:var(--label)}
+.dark #state,.dark #state[data-mode="play"],.dark #state[data-mode="done"]{background:var(--panel);color:#65ffff;box-shadow:inset 0 0 0 1px #1d4b50}
+.dark #state[data-mode="wait"],.dark #state[data-mode="pause"]{color:#adc0c8;background:var(--panel);box-shadow:inset 0 0 0 1px #33494e}
+.dark #state[data-mode="error"]{color:#ffb97a;background:var(--panel);box-shadow:inset 0 0 0 1px #6f452a}
+.dark .row.centroid,.dark .chart-note,.dark #note{background:var(--panel);color:var(--label);box-shadow:inset 0 0 0 1px var(--line)}
 .dark .options label:hover,.dark .reading a{color:var(--blue)}
 .dark .options label:nth-child(1) svg{color:#58878d}
 .dark .options label:nth-child(2) svg{color:#21cece}
 .dark .options label:nth-child(3) svg{color:#bdffff}
 .dark .options label:nth-child(4) svg{color:#a0ffff}
-.dark .options input{background:#36494f}
-.dark .options input:checked{background:#14e2e4}
-.dark .options input:checked::before{background:#00151a}
-.dark dialog,.dark .dialog-head{background:#0b1317;color:var(--label)}
+.dark .options input{background:var(--panel);box-shadow:inset 0 0 0 1px #40565b}
+.dark .options input::before{background:#53676c;box-shadow:none}
+.dark .options input:checked{background:var(--panel);box-shadow:inset 0 0 0 1px #00c4ca}
+.dark .options input:checked::before{background:#00f1f5}
+.dark dialog,.dark .dialog-head{background:var(--panel);color:var(--label)}
 .dark dialog::backdrop{background:#000a}
-.dark .eq{background:var(--soft);color:#acfeff}
-.dark .empty svg path:first-child{stroke:#2f979d;fill:#061519}
+.dark .eq{background:var(--panel);color:#acfeff;box-shadow:inset 0 0 0 1px var(--line)}
+.dark .empty svg path:first-child{stroke:#2f979d;fill:#000}
 .dark .empty svg path:last-child,.dark .empty svg g{stroke:var(--blue);fill:black}
 .dark :focus-visible,.dark .pick:focus-within,.dark #plane:focus-visible{outline-color:#60e5f0}
 @media(max-width:495px){
@@ -493,7 +502,7 @@ dialog::backdrop{background:#18274370;backdrop-filter:blur(2px)}
     </div>
     <div class="header-actions">
       <button id="language" type="button" class="quiet" title="Switch to Chinese" aria-label="Switch to Chinese"><svg class="ico" aria-hidden="true"><use href="#i-language"/></svg><span id="languageText" lang="zh-CN">中文</span><span id="languageCode" aria-hidden="true">中文</span></button>
-      <button id="lights" type="button" class="outlined" aria-pressed="false" title="Lights off · black background with cyan lines (L)" aria-keyshortcuts="L"><svg class="ico" aria-hidden="true"><use id="lightIcon" href="#i-bulb"/></svg><span id="lightText">Lights off</span></button>
+      <button id="lights" type="button" class="outlined" aria-pressed="true" title="Lights are off. Turn lights on (L)" aria-keyshortcuts="L"><svg class="ico" aria-hidden="true"><use id="lightIcon" href="#i-sun"/></svg><span id="lightText">Turn lights on</span></button>
       <button id="explain" aria-haspopup="dialog" data-zh-aria-label="方法说明" aria-label="How the balancing flow works" data-zh-title="方法说明" title="How the balancing flow works" class="quiet"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span data-zh="方法说明">Method</span></button>
       <button id="export" class="outlined" data-zh-aria-label="导出 SVG" aria-label="Export SVG" data-zh-title="下载当前图形（SVG 矢量图）" title="Download the current drawing as an SVG file"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span><span data-zh="导出">Export</span><span class="wide"> SVG</span></span></button>
     </div>
@@ -559,10 +568,10 @@ dialog::backdrop{background:#18274370;backdrop-filter:blur(2px)}
       </div>
       <output id="percent" class="num" for="progress">0%</output>
       <div class="pick speed">
-        <span class="picker-text"><span id="speedText">1×</span><svg class="ico down"><use href="#i-down"/></svg></span>
-        <select id="rate" data-zh-aria-label="播放速度" aria-label="Playback speed" data-zh-title="播放速度" title="Playback speed">
+        <span class="picker-text"><span id="speedText">1.5×</span><svg class="ico down"><use href="#i-down"/></svg></span>
+        <select id="rate" autocomplete="off" data-zh-aria-label="播放速度" aria-label="Playback speed" data-zh-title="播放速度" title="Playback speed">
           <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
-          <option value="1" selected>1×</option><option value="1.5">1.5×</option>
+          <option value="1">1×</option><option value="1.5" selected>1.5×</option>
           <option value="2">2×</option><option value="4">4×</option>
         </select>
       </div>
@@ -577,7 +586,7 @@ dialog::backdrop{background:#18274370;backdrop-filter:blur(2px)}
         <div><dt data-zh="已排除">Excluded</dt><dd id="excluded">—</dd></div>
       </dl>
       <div class="row centroid" data-zh-title="凸包顶点坐标的算术平均值，演示过程中始终固定" title="The mean of the hull vertex positions stays fixed throughout the flow.">
-        <span><svg class="ico"><use href="#i-center"/></svg><span data-zh="重心 ">Centroid </span><i>G</i></span><output class="num" id="centroid">—</output>
+        <span><svg class="ico"><use href="#i-center"/></svg><span data-zh="重心 ">Centroid </span><span class="mathrm">G</span></span><output class="num" id="centroid">—</output>
       </div>
     </section>
     <section class="stats">
@@ -606,7 +615,7 @@ dialog::backdrop{background:#18274370;backdrop-filter:blur(2px)}
     <h3>先取凸包</h3>
     <p>单击“清空”可从头绘制。按任意顺序放点，实线轮廓实时显示凸包。灰点位于内部或边上，不参与演化。点击“提取凸包”可移除灰点。</p>
     <h3>固定顶点重心</h3>
-    <p>把凸包的 <i>n</i> 个顶点按逆时针标为 <i>V</i><sub>0</sub> 到 <i>V</i><sub>n−1</sub>，用复数表示它们的位置。橙色的 <i>G</i> 是这些顶点坐标的算术平均值。令 <i>p</i><sub>j</sub> = <i>V</i><sub>j</sub> − <i>G</i>，所有下标按 <i>n</i> 循环。图上的坐标以画布初始中心为原点，向右、向上为正。</p>
+    <p>把凸包的 <i>n</i> 个顶点按逆时针标为 <i>V</i><sub>0</sub> 到 <i>V</i><sub>n−1</sub>，用复数表示它们的位置。橙色的 <span class="mathrm">G</span> 是这些顶点坐标的算术平均值。令 <i>p</i><sub>j</sub> = <i>V</i><sub>j</sub> − <span class="mathrm">G</span>，所有下标按 <i>n</i> 循环。图上的坐标以画布初始中心为原点，向右、向上为正。</p>
     <h3>最大内角与全局维数</h3>
     <p>按论文定理 2.7，<i>β</i> 是所有诱导多边形中的最大内角。对每个步长 <i>d</i>，从每个顶点向前数 <i>d</i> 个顶点，连成有向弦。将相邻两条同一步长的弦首尾相接，取它们在接点处的内角。</p>
     <div class="eq">z<sub>j,d</sub> = V<sub>j+d</sub> − V<sub>j</sub><br>β = max<sub>j,d</sub> ∠(−z<sub>j,d</sub>, z<sub>j+1,d</sub>)<br>gldim = β / π</div>
@@ -625,7 +634,7 @@ dialog::backdrop{background:#18274370;backdrop-filter:blur(2px)}
     <h3>Draw a convex hull</h3>
     <p>Choose <b>Clear</b> to start over. Place points in any order and drag them to reshape the hull. The solid outline connects its vertices. Gray points lie inside the hull or along an edge and do not affect the flow. Choose <b>Extract hull</b> to remove them.</p>
     <h3>Keep the vertex centroid fixed</h3>
-    <p>Label the <i>n</i> hull vertices <i>V</i><sub>0</sub> through <i>V</i><sub>n−1</sub> counterclockwise and represent their positions by complex numbers. The orange marker <i>G</i> is the arithmetic mean of these positions. Write <i>p</i><sub>j</sub> = <i>V</i><sub>j</sub> − <i>G</i> and take indices modulo <i>n</i>. The origin is the initial center of the canvas. The positive axes point right and up.</p>
+    <p>Label the <i>n</i> hull vertices <i>V</i><sub>0</sub> through <i>V</i><sub>n−1</sub> counterclockwise and represent their positions by complex numbers. The orange marker <span class="mathrm">G</span> is the arithmetic mean of these positions. Write <i>p</i><sub>j</sub> = <i>V</i><sub>j</sub> − <span class="mathrm">G</span> and take indices modulo <i>n</i>. The origin is the initial center of the canvas. The positive axes point right and up.</p>
     <h3>Maximum interior angle and global dimension</h3>
     <p>In Theorem 2.7, <i>β</i> is the largest interior angle across all induced polygons. For each step <i>d</i> from 1 to <i>n</i> − 1, draw the directed chord from each vertex to the vertex <i>d</i> places ahead. Place consecutive chords of the same step head to tail and measure the interior angle where they meet.</p>
     <div class="eq">z<sub>j,d</sub> = V<sub>j+d</sub> − V<sub>j</sub><br>β = max<sub>j,d</sub> ∠(−z<sub>j,d</sub>, z<sub>j+1,d</sub>)<br>gldim = β / π</div>
@@ -975,25 +984,29 @@ const colors={
   dark:{
     bg:'#000000',stroke:'#00ffff',angle:'#a0ffff',centroid:'#ffac50',gLabel:'#ffbb70',
     label:'#c6ffff',ghost:'#00ffff',trail:'#00ffff',excluded:'#859499',trailAlpha:.58,
-    chartText:'#9dbac3',chartBg:'#080f12',guide:'#427074',grid:'#1a3239',future:'#24666e'
+    chartText:'#9dbac3',chartBg:'#000000',guide:'#427074',grid:'#1a3239',future:'#24666e'
   }
 };
-let dark=false, ink=colors.light;
+let dark=true, ink=colors.dark;
 function updateLightButton() {
   const button=el('lights');
-  el('lightText').textContent=dark?say('开灯','Lights on'):say('关灯','Lights off');
-  button.title=dark?say('开灯，恢复浅色（L）','Lights on · restore the light theme (L)'):
-    say('关灯，切换黑底青线（L）','Lights off · black background with cyan lines (L)');
+  el('lightText').textContent=dark?say('开灯','Turn lights on'):say('关灯','Turn lights off');
+  button.title=dark?say('当前已关灯，点击开灯（L）','Lights are off. Turn lights on (L)'):
+    say('当前已开灯，点击关灯（L）','Lights are on. Turn lights off (L)');
   button.setAttribute('aria-label',el('lightText').textContent);
 }
-function toggleLights() {
-  dark=!dark;
+function applyLighting() {
   ink=dark?colors.dark:colors.light;
   document.documentElement.classList.toggle('dark',dark);
+  document.querySelector('meta[name="color-scheme"]').content=dark?'dark':'light';
   document.querySelector('meta[name="theme-color"]').content=dark?'#000000':'#f5f7fb';
   el('lights').setAttribute('aria-pressed',String(dark));
   el('lightIcon').setAttribute('href',dark?'#i-sun':'#i-bulb');
   updateLightButton();
+}
+function toggleLights() {
+  dark=!dark;
+  applyLighting();
   plotted=null;
   drawPlane();
   plot();
@@ -1020,7 +1033,7 @@ let W=1,H=1,view={x:0,y:0,s:1},runView=null,zoom=null;
 let input=preset.seven(), hull=[], g=null, info0=null;
 let undoStack=[],redoStack=[],drag=null,hover=-1,tool='move';
 let flow=null, path=[], current=null, ready=false, failure='', building=false;
-let playback=false, playing=false, fraction=0, speed=1, clock0=0;
+let playback=false, playing=false, fraction=0, speed=Number(el('rate').value), clock0=0;
 let computeFrame=0, animationFrame=0, notifyID=0;
 let bounds=null, panelWidth=0,panelHeight=0;
 const duration=10500;
@@ -1310,6 +1323,8 @@ function letterPosition(p,center,offset) {
   }
   return {x,y};
 }
+// TikZ thin, xcolor blue!50 (half blue and half white), in either theme.
+const betaStroke='#8080ff', betaWidth='0.4pt';
 function angleMark(points,data,rad,center) {
   const {j,d}=data.pair, n=points.length;
   const a=points[j],b=points[(j+d)%n],c=points[(j+1)%n],e=points[(j+d+1)%n];
@@ -1326,18 +1341,18 @@ function angleMark(points,data,rad,center) {
   const back={x:-u.x,y:-u.y};
   const arm=Math.min(dist(origin,a),dist(origin,e));
   const arcR=Math.min(W>=600?35:25,arm*.49);
-  const color=ink.angle, rayColor=dark?ink.stroke:color;
+  const color=ink.angle;
+  const side=`stroke="${betaStroke}" stroke-width="${betaWidth}" stroke-linecap="round"`;
   let html=`<g id="maximum-angle" data-step="${d}" data-index="${j}"><title>${say('最大内角','Maximum interior angle')} β = ${degrees(data.beta)}${say('，',', ')}gldim = ${num(data.gldim,4)}</title>`;
   if(d!==1) {
-    const attr=`stroke="${rayColor}" stroke-width="1.65" stroke-dasharray="4 4" opacity=".63"`;
+    const attr=`class="beta-extension" ${side} stroke-dasharray="4 4" opacity=".68"`;
     html+=line(origin,b,attr)+line(origin,c,attr);
   }
   function ray(to,unit) {
     const L=dist(origin,to);
     if(L<=rad) return '';
-    return line(origin,along(to,unit,-rad-.9),`stroke="${rayColor}" stroke-width="${dark?3:2.8}" stroke-linecap="round"${L>rad+14?' marker-end="url(#flow-arrow)"':''}`);
+    return line(origin,along(to,unit,-rad-.9),`class="beta-ray" ${side}${L>rad+14?' marker-end="url(#flow-arrow)"':''}`);
   }
-  html+=ray(a,back)+ray(e,v);
   if(arcR>2) {
     const p=along(origin,back,arcR),q=along(origin,v,arcR);
     // 屏幕 y 向下，所以从 -u 到 v 用 SVG 的正向小弧。
@@ -1355,7 +1370,7 @@ function angleMark(points,data,rad,center) {
       break;
     }
   }
-  return html+'</g>';
+  return html+ray(a,back)+ray(e,v)+'</g>';
 }
 let trailCache=null;
 function trailPoints(cameraNow,map) {
@@ -1378,7 +1393,7 @@ function trailPoints(cameraNow,map) {
 
 function svgScene(exporting=false) {
   const cam=camera(), map=p=>toScreen(p,cam);
-  const {bg,stroke:mainColor,angle:teal,centroid:orange}=ink;
+  const {bg,stroke:mainColor,centroid:orange}=ink;
   const halo=textHalo();
   const points=current.pts.map(map),n=points.length;
   const original=hull.map(map), center=g?map(g):null;
@@ -1387,13 +1402,15 @@ function svgScene(exporting=false) {
   while(step>32) step/=2;
   const zero=map({x:0,y:0});
   let html=`<defs>
+    ${exporting?'<style>'+el('roman-g-font').textContent+'</style>':''}
     <pattern id="dot-grid" patternUnits="userSpaceOnUse" width="${step}" height="${step}" x="${zero.x-step/2}" y="${zero.y-step/2}"><circle cx="${step/2}" cy="${step/2}" r=".92" fill="#dce3f0"/></pattern>
     <linearGradient id="shape-fill" x1="0" y1="0" x2=".28" y2="1"><stop stop-color="#4074f4" stop-opacity=".15"/><stop offset="1" stop-color="#6090fd" stop-opacity=".072"/></linearGradient>
-    <marker id="flow-arrow" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10 2.5 5Z" fill="${teal}"/></marker>
+    <marker id="flow-arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10 2.5 5Z" fill="${betaStroke}"/></marker>
   </defs>
   <rect id="background" width="100%" height="100%" fill="${bg}"/>`;
   if(!dark) html+='<rect width="100%" height="100%" fill="url(#dot-grid)"/>';
   const radius=n>2?Math.max(...points.map(p=>dist(p,center))):Math.min(H,W)*.4;
+  const markBeta=n>=3 && isOn('showAngle') && radius>24;
   let nearest=Infinity;
   for(let j=0;j<n&&n>1;j++) nearest=Math.min(nearest,dist(points[j],points[(j+1)%n]));
   const rad=bound(nearest*.18,2,W<500?5:5.8);
@@ -1430,7 +1447,8 @@ function svgScene(exporting=false) {
     for (const p of input) if(!kept.has(p)) html+=dot(map(p),4.5,`fill="${ink.excluded}" stroke="${bg}" stroke-width="1.5"`);
     html+='</g>';
   }
-  if(n>=3 && isOn('showAngle') && radius>24) html+=angleMark(points,current.data,rad,center);
+  // Draw β over the intact hull. The angle layer never alters the outline or its glow.
+  if(markBeta) html+=angleMark(points,current.data,rad,center);
   if(!exporting && !playback && hover>=0 && input[hover]) {
     html+=dot(map(input[hover]),12.5,`fill="${tool==='erase'?'#d83f51':mainColor}" fill-opacity=".14"`);
   }
@@ -1463,7 +1481,7 @@ function svgScene(exporting=false) {
     if(!small) html+=`<path d="M0 -11v4 M0 7v4 M-11 0h4 M7 0h4" stroke="${orange}" stroke-width="1.6"/>`;
     html+='</g>';
     const gp={x:center.x+15,y:center.y-13};
-    html+=label(gp,'G',16,ink.gLabel,`font-family="Georgia,serif" font-style="italic" font-weight="600" ${halo}`);
+    html+=label(gp,'G',16,ink.gLabel,`id="centroid-G" font-family="FlowRomanG, 'Latin Modern Roman', 'Times New Roman', serif" font-style="normal" font-weight="400" ${halo}`);
   }
   return html;
 }
@@ -1732,7 +1750,7 @@ function resize() {
   chart.setAttribute('viewBox',`0 0 ${panelWidth} ${panelHeight}`);
   if(current) render();
 }
-updateLightButton();
+applyLighting();
 resize();
 const observer=new ResizeObserver(resize);
 observer.observe(board);observer.observe(el('graph'));
